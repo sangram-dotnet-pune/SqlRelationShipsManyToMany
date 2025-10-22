@@ -1,0 +1,25 @@
+﻿@model SqlRelationShips.Models.Course
+
+<h2>Course Details</h2>
+
+<div>
+    <strong>Title:</strong> @Model.Title <br />
+    <strong>Description:</strong> @Model.Description <br />
+</div>
+
+<h4>Enrolled Students</h4>
+@if (Model.StudentCourses != null && Model.StudentCourses.Any())
+{
+    <ul>
+        @foreach (var sc in Model.StudentCourses)
+        {
+            <li>@sc.Student.Name (@sc.Student.Email)</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No students enrolled in this course.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

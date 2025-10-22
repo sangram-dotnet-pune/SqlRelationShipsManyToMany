@@ -1,0 +1,39 @@
+﻿@model IEnumerable<SqlRelationShips.Models.Course>
+
+<h2>Courses and Enrolled Students</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Course Title</th>
+            <th>Description</th>
+            <th>Students</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Title</td>
+                <td>@c.Description</td>
+                <td>
+                    @if (c.StudentCourses != null && c.StudentCourses.Count > 0)
+                    {
+                        @string.Join(", ", c.StudentCourses.Select(sc => sc.Student.Name))
+                    }
+                    else
+                    {
+                        <span>No students enrolled</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@c.CourseId" class="btn btn-info btn-sm">View</a>
+                    <a asp-action="Delete" asp-route-id="@c.CourseId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-primary">Add New Course</a>

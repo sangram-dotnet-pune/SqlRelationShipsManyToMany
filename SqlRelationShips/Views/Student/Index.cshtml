@@ -1,0 +1,27 @@
+﻿@model IEnumerable<SqlRelationShips.Models.Student>
+
+<h2>Students and their Courses</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Courses</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.Email</td>
+                <td>
+                    @string.Join(", ", s.StudentCourses.Select(sc => sc.Course.Title))
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-primary">Add Student</a>
